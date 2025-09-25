@@ -364,11 +364,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const startCamera = async () => {
         try {
-            currentStream = await navigator.mediaDevices.getUserMedia({ video: true });
+            // NEW: Add constraints to request the back camera
+            const constraints = {
+                video: {
+                    facingMode: "environment" // 'user' for front camera
+                }
+            };
+            currentStream = await navigator.mediaDevices.getUserMedia(constraints);
             cameraFeed.srcObject = currentStream;
         } catch (err) {
             console.error("Error accessing camera: ", err);
-            Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถเข้าถึงกล้องได้', 'error');
+            Swal.fire('เกิดข้อผิดพลาด', 'ไม่สามารถเข้าถึงกล้องได้ อาจไม่มีกล้องหลัง หรือไม่ได้รับอนุญาต', 'error');
         }
     };
 
@@ -466,12 +472,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!pendingProofShipment) return;
 
         if (photoCanvas.classList.contains('hidden')) {
-            Swal.fire('ข้อมูลไม่ครบถ้วน', 'กรุณาถ่ายรูปก่อนยืนยัน', 'warning');
+            Swal.fire('ข้อมูลไม่ครบถ้วน', 'กรุณาถ่ายรูปก่อนยืนัน', 'warning');
             return;
         }
 
         if (signaturePad.isEmpty()) {
-            Swal.fire('ข้อมูลไม่ครบถ้วน', 'กรุณาเซ็นลายเซ็นก่อนยืนยัน', 'warning');
+            Swal.fire('ข้อมูลไม่ครบถ้วน', 'กรุณาเซ็นลายเซ็นก่อนยืนัน', 'warning');
             return;
         }
 
