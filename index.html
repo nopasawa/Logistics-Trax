@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logistics Trax</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card-main">
+            <header>
+                <h1>Logistics Trax</h1>
+                <a href="dashboard.html" class="dashboard-link">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-bar-chart-fill" viewBox="0 0 16 16">
+                        <path d="M1 11a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-3zm5-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V2z"/>
+                    </svg>
+                    <span>ดู Dashboard</span>
+                </a>
+            </header>
+
+            <div class="tabs">
+                <button class="tab-link active" data-tab="addShipmentTab">เพิ่มรายการพัสดุใหม่</button>
+                <button class="tab-link" data-tab="shipmentListTab">รายการพัสดุ</button>
+            </div>
+
+            <!-- Tab Content: Add Shipment -->
+            <div id="addShipmentTab" class="tab-content active">
+                <form id="shipmentForm">
+                    <h2>เพิ่มข้อมูลพัสดุ</h2>
+                    <div class="form-group">
+                        <label for="trackingNumber">หมายเลขติดตามพัสดุ</label>
+                        <input type="text" id="trackingNumber" placeholder="เช่น TH123456789" required>
+                    </div>
+                     <div class="form-group">
+                        <label for="productDetails">รายละเอียดสินค้า (ไม่บังคับ)</label>
+                        <textarea id="productDetails" placeholder="เช่น หนังสือ, เสื้อผ้า"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerName">ชื่อลูกค้า</label>
+                        <input type="text" id="customerName" placeholder="ชื่อ-นามสกุล" required>
+                    </div>
+                    <div class="form-group">
+                        <label>สถานะเริ่มต้น</label>
+                        <div class="initial-status-display">กำลังเตรียมจัดส่ง</div>
+                    </div>
+                    <button type="submit" class="submit-btn">เพิ่มรายการพัสดุ</button>
+                </form>
+            </div>
+
+            <!-- Tab Content: Shipment List -->
+            <div id="shipmentListTab" class="tab-content">
+                <div class="controls-header">
+                    <h2>รายการพัสดุทั้งหมด</h2>
+                    <div class="view-toggle">
+                        <button id="tableViewBtn" class="view-btn active" aria-label="Table View">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-table" viewBox="0 0 16 16"><path d="M0 2a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2zm15 2h-4v3h4V4zm0 4h-4v3h4V8zm0 4h-4v3h3a1 1 0 0 0 1-1v-2zm-5 3v-3H6v3h4zm-5 0v-3H1v2a1 1 0 0 0 1 1h3zm-4-4h4V8H1v3zm0-4h4V4H1v3zm5-3v3h4V4H6zm5 0v3h4V4h-4z"/></svg>
+                        </button>
+                        <button id="cardViewBtn" class="view-btn" aria-label="Card View">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-grid-3x3-gap-fill" viewBox="0 0 16 16"><path d="M1 2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V2zM1 7a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V7zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V7zM1 12a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1v-2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-2zm5 0a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1v-2z"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-group">
+                        <label for="searchInput">ค้นหาจากหมายเลข, ลูกค้า, สินค้า...</label>
+                        <input type="search" id="searchInput" placeholder="พิมพ์เพื่อค้นหา...">
+                    </div>
+                    <div class="filter-group">
+                        <label for="statusFilter">แสดงทุกสถานะ</label>
+                        <select id="statusFilter">
+                            <option value="all">ทั้งหมด</option>
+                            <option value="กำลังเตรียมจัดส่ง">กำลังเตรียมจัดส่ง</option>
+                            <option value="อยู่ระหว่างขนส่ง">อยู่ระหว่างขนส่ง</option>
+                            <option value="จัดส่งสำเร็จ">จัดส่งสำเร็จ</option>
+                            <option value="มีปัญหา">มีปัญหา</option>
+                        </select>
+                    </div>
+                </div>
+                <br>
+                <div id="tableContainer" class="table-container view-table">
+                    <table id="shipmentTable">
+                        <thead>
+                            <tr>
+                                <th>หมายเลขติดตาม</th>
+                                <th>รายละเอียดสินค้า</th>
+                                <th>ลูกค้า</th>
+                                <th>สถานะปัจจุบัน</th>
+                                <th>การดำเนินการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="shipmentList">
+                            <!-- Data will be rendered here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timeline Modal -->
+    <div id="timelineModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close-btn">&times;</span>
+            <h3 id="modalTitle">ไทม์ไลน์การจัดส่ง</h3>
+            <p id="modalDetails"></p>
+            <ul id="timelineList"></ul>
+        </div>
+    </div>
+
+    <!-- Proof of Delivery Modal -->
+    <div id="proofModal" class="modal">
+        <div class="modal-content proof-modal-content">
+            <span class="modal-close-btn" id="proofModalCloseBtn">&times;</span>
+            <h3>ยืนยันการจัดส่งสำเร็จ</h3>
+            <p id="proofModalInfo"></p>
+
+            <div class="proof-section">
+                <h4>1. ถ่ายรูปหลักฐานการจัดส่ง</h4>
+                <div class="camera-container">
+                    <video id="cameraFeed" playsinline autoplay></video>
+                    <canvas id="photoCanvas" class="hidden"></canvas>
+                </div>
+                <button id="snapPhotoButton" class="proof-btn">ถ่ายรูป</button>
+            </div>
+
+            <div class="proof-section">
+                <h4>2. ลายเซ็นผู้รับ</h4>
+                <canvas id="signatureCanvas"></canvas>
+                <button id="clearSignatureBtn" class="proof-btn secondary">ล้างลายเซ็น</button>
+            </div>
+            
+            <p class="timestamp" id="proofTimestamp"></p>
+
+            <button id="confirmProofBtn" class="submit-btn">ยืนยันการจัดส่ง</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

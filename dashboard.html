@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Logistics Trax</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Dashboard ภาพรวม</h1>
+            <a href="index.html" class="back-link">&larr; กลับไปหน้าหลัก</a>
+        </header>
+
+        <main>
+            <!-- ส่วนแสดงผลข้อมูลสรุป -->
+            <section class="summary-cards">
+                <div class="card">
+                    <h2>พัสดุทั้งหมด</h2>
+                    <p id="total-shipments">...</p>
+                </div>
+                <div class="card">
+                    <h2>กำลังขนส่ง</h2>
+                    <p id="in-transit-shipments">...</p>
+                </div>
+                <div class="card">
+                    <h2>จัดส่งสำเร็จ</h2>
+                    <p id="delivered-shipments">...</p>
+                </div>
+                <div class="card">
+                    <h2>มีปัญหา</h2>
+                    <p id="problem-shipments">...</p>
+                </div>
+            </section>
+
+            <!-- ส่วนตารางข้อมูล chi tiết -->
+            <section class="data-table-container">
+                <h2>รายการพัสดุทั้งหมด</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>หมายเลขติดตาม</th>
+                            <th>ชื่อลูกค้า</th>
+                            <th>สถานะปัจจุบัน</th>
+                            <th>อัปเดตล่าสุด</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboard-table-body">
+                        <!-- ข้อมูลจะถูกโหลดมาที่นี่ -->
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
